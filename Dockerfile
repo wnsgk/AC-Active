@@ -31,6 +31,8 @@ RUN conda run -n ACActive pip install --no-cache-dir \
     torch-spline-conv==1.2.1+pt113cu117 \
     -f https://data.pyg.org/whl/torch-1.13.0+cu117.html
 
+COPY . /workspace
+
 # 5. 환경 변수 설정 (컨테이너 실행 시 바로 환경이 잡히도록 함)
 ENV CONDA_DEFAULT_ENV=ACActive
 ENV PATH="/opt/conda/envs/ACActive/bin:${PATH}"

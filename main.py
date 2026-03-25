@@ -97,7 +97,8 @@ def active_learning(args):
             screen_loss = torch.mean(screen_logits_N_K_C_2, dim=1)
             screen_loss = screen_loss.squeeze().float()
 
-            mean_probs_hits = probs.clone() * (1 + screen_loss)# + beta*sigma
+            # mean_probs_hits = probs.clone() * (1 + screen_loss)# + beta*sigma
+            mean_probs_hits = probs.clone() + 0.1 * screen_loss
 
             idx_pick = torch.argsort(probs, descending=True)[:batch_size]
             smiles_pick = DS.smiles_screen[idx_pick.cpu()]
@@ -146,9 +147,6 @@ if __name__ == '__main__':
                     'EnamineHTS0.2':{'dataset':'EnamineHTS','start_num':4200, 'max_screen_size':25200, 'epochs': 3, 'top': 11.0}}
 
     args = config()
-
-    # args.task = 'reg'
-    args.output_folder = 'test3'
 
     set_seed(args.seed)
 
